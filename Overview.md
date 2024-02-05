@@ -34,6 +34,13 @@ You will also need the following tools:
   -Electronics vise (usefull to have)    
   -Pliers   
   -Drill and drillbits  
+
+Also, the following software will be required:    
+  -ASCOM Platform [ASCOM](https://ascom-standards.org/)    
+  -Arduino IDE  [Arduino IDE](https://www.arduino.cc/en/software)   
+  -Visual Studio (if you want to modify the driver)    
+  -An astrophotography software capable of using Switch devices (like [N.I.N.A](https://nighttime-imaging.eu/)    
+
 ## Block Diagram  
 
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/a466bb87-c7e9-4ae6-a6f0-0e469eebafcc)
