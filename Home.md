@@ -24,3 +24,4 @@ Power condition sensors:
 Dew heater automation based on Dew point, humidity and dew heater temperature (with optional NTC thermistors) 
 
 
+![dashboard_finished_top](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/9560859e-e261-4d86-a384-30c03b7aff03)
