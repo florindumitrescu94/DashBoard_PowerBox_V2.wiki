@@ -38,7 +38,34 @@ RCA sockets have a 6.3mm diameter, 5mm lenght threaded stalk that gets mounted t
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/332a6d8e-b00d-48bf-a610-0e5bd535a1af)
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/08a5678c-c729-49e6-ac50-5f4e1d8aa99f)
 
+## ACS712 variant
 
+In order to obtain a high enough headroom, but adequate resolution, I chose the 20A variant of the ACS712 current sensor for my project.   
+If you, for whatever reason, need to go with another variant, please refer to this table and modify the current calculation code in your Arduino file. 
+
+<table>
+  <tr>
+    <th>Variant</th>
+    <th>Resolution</th>
+    <th>Arduino Code</th>
+  </tr>
+  <tr>
+    <td>5A</td>
+    <td>185mV/A</td>
+    <td>AMP_AVERAGE[AVERAGE_COUNT] = (2.5 - ((CURRENT_SAMPLE_SUM/150)*(5.0/1024.0))) / 0.185;</td>
+  </tr>
+  <tr>
+    <td>20A</td>
+    <td>100mV/A</td>
+    <td>AMP_AVERAGE[AVERAGE_COUNT] = (2.5 - ((CURRENT_SAMPLE_SUM/150)*(5.0/1024.0))) / 0.10;</td>
+  </tr>
+    <tr>
+    <td>30A</td>
+    <td>66mV/A</td>
+    <td>AMP_AVERAGE[AVERAGE_COUNT] = (2.5 - ((CURRENT_SAMPLE_SUM/150)*(5.0/1024.0))) / 0.066;</td>
+  </tr>
+</table> 
+ 
 
 # PCB etching 
 
