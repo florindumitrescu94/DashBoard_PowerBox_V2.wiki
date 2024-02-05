@@ -17,7 +17,7 @@ For this project, you will need the following parts:
  -6 x 100nF capacitors    
  -1 x ACS712 20A IC   
  -5 x PCB or pannel mounted DC Jacks    
- -2 x RCA/Phono plugs, pannel monuted      
+ -2 x RCA/Phono plugs, pannel monuted (see picture below)      
  -2 x Mono 3.5mm audio jacks, pannel monuted (optional)     
  -2 x IRFR5305 P-MOSFET Transistors    
  -2 x IRLR2905 N-MOSFET Transistors     
@@ -34,6 +34,10 @@ All resistors are SMD 0805 footprint.
 ACS712 is SOIC-8,     
 N-MOSFET and P-MOSFET transistors are TO-252 or TO-252 SMD.    
 S8050 (J3Y) is SMD SOT-23
+RCA sockets have a 6.3mm diameter, 5mm lenght threaded stalk that gets mounted throught the hole in the box. 
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/332a6d8e-b00d-48bf-a610-0e5bd535a1af)
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/08a5678c-c729-49e6-ac50-5f4e1d8aa99f)
+
 
 
 # PCB etching 
@@ -79,7 +83,7 @@ You can chose to either connect the some wires for the other components now, or 
 
 # Enclosure 
 
-If you choose to 3D Print the enclosure, I have attached the 3D model I have used in the Documents folder [Click to download model](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/blob/master/DashBoard_PowerBox_V2_Documents/CE3E3V2_DashBoard_PowerBox_V2%20v2.3mf_)
+If you choose to 3D Print the enclosure, I have attached the 3D model I have used in the Documents folder. You might want to print this at 102 or 103% scale, to compensate for the plastic shrinking when cooling down. [Click to download model](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/blob/master/DashBoard_PowerBox_V2_Documents/CE3E3V2_DashBoard_PowerBox_V2%20v2.3mf_)
 
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/03d37ec8-3246-4bb0-a771-06874d375ca3)
 
@@ -87,6 +91,18 @@ I have printed my box in PETG, 0.2mm height, 0.35 layer width. 1mm walls and top
 I have added thin walls to the holes to avoid stringing and support structures. Once printed, the holes can be easily cleared with a hobby knife and a drill.   
 To fix the lid in place, I have modeled four supports that line up with the four holes around the outside. I did not model any holes in the supports, so you will need to drill them yourself.     
 The hole in the lid is there for the DHT22 sensor wires to pass through. You can mount the DHT22 sensor using a screw through the lid, or with an adhesive solution (epoxy, hot glue, double sided tape, etc.). I chose to mount it on the lid, but you can mount it wherever else you want and have room to do so. 
+
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/d030705c-7272-4daa-9985-3d4fd9f50a16)
+
+
+Once you have post-processed the 3D printed box, put the PCB inside, then mount it using three M3 screws directly in the bottom supports. Tapping the holes in not really necessary, as the screws will cut threads fine. Then, mount the phono jacks and audio jacks in theri holes and solder the wires to them/the header pins. Then, solder the DHT22 sensor wires. DuPont connectors can't be used, since the lid is too low for it to clear the wires. Feel free to alter the 3D design if you want to make it taller to allow dupont connectors to be used.    
+
+Congratulations! The hardware part of the project is complete! Drill some holes for the 4 side screws (M2 or M2.5 screws are preferable here) and close the box. 
+
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/5c86aca3-4c38-4bb2-81b1-81c2527e12ae)
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/ad06de4d-841a-4e29-88b4-2ed8d2033f8d)
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/cfbcfcf5-ebc4-4840-b72a-a3c3a58db955)
+
 
 
 
