@@ -23,3 +23,4 @@ Power condition sensors:
 
 Dew heater automation based on Dew point, humidity and dew heater temperature (with optional NTC thermistors) 
 
+
