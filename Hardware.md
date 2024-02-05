@@ -75,6 +75,11 @@ Then, solder your SMD components. Use plenty of flux to avoid solder bridges bet
 
 You will notice that I have used a 14A fuse. I could not find any 15A fuse, but the 15A fuse has the same dimensions, so installing it should follow the same steps. I don't think I will ever go over 5A total, let alone 14, so I am not worried about tripping that fuse too soon.
 
+The wiring to the remaining components needs to be done as in the picture below: 
+
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/7f8cf094-33cf-4353-a1ca-9019aaa753b5)
+
+
 
 You can chose to either connect the some wires for the other components now, or you can solder in some header pins that you can solder on later. I chose to use header pins in my project.  After mounting all the components, the board should look like this (but cleaner, since I ran out of isopropyl): 
 
