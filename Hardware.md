@@ -93,6 +93,7 @@ Using a dremmel tool and a drill bit (0.8mm), drill out the holes for all throug
 
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/8f8f3828-9e37-42bc-b2ec-56ffc12ae28e)
 
+
 # PCB assembly 
 
 Now that we have created (or odered online) the PCB, we are ready to assemble the components.    
@@ -112,6 +113,15 @@ You can chose to either connect the some wires for the other components now, or 
 
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/0bb26f21-7e5d-42eb-af4e-3ef6a0ca3bbc)
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/7197ffa0-33c5-454f-9d2a-88b3fb6bc89f)
+
+# Measuring values for voltage dividers components
+
+In order for the Arduino to correctly calculate the voltage and temperature, we need to provide correct measurements for the voltage dividers. 
+First, we measure and write down the resistors for R12 and R10, that make up the voltage divider going to the A0 pin. Write them down as vdiv_100k and vdiv_10k
+
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/01ed65d3-8e1f-4a07-a179-fcb38d958836)
+
+Then, measure the two resistors that make up the high part of the voltage dividers for the NTC probes and write them down. Make sure to note which is which, by marking the one going to A2 as ref_ohm1 and the one going to A3 as ref_ohm2. We will need these values later on when preparing the code for upload.
 
 # Enclosure 
 
