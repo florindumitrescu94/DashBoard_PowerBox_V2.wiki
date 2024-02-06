@@ -9,6 +9,79 @@ After downloading and installing the IDE, you will need to install the DHTStable
 
 You might also need to install CH340 drivers. If you are running Windows 11, you might have trouble connecting an older version of the Nano board, so you can go [here](https://oemdrivers.com/usb-ch340) and look for the most recent drivers. 
 
+## Code explanation 
+
+### DC Jacks and PWM output switching
+
+The DC Jacks and PWM output switching is pretty straight forward: We have a function with one and two parameters, which we call when receiving the corresponding serial command. 
+
+`//SET DC JACK STATE  
+void SET_DC_JACK(int state){  
+     if (state==0) digitalWrite(DC_JACK, LOW);  
+     else if (state==1) digitalWrite(DC_JACK, HIGH);  
+     DC_JACK_STATE = state;  
+     Serial.print(DC_JACK_STATE);  
+     Serial.println("#");  
+}
+//END SET DC JACK STATE  
+
+//SET PWM POWER  
+void SET_PWM_POWER(int pwmno,int state) {  
+    int pwm_pin = (state*255)/100;  
+    if (pwmno == 1)  
+    {  
+    analogWrite(PWM1, pwm_pin);  
+    PWM1_STATE = state;  
+    Serial.print(PWM1_STATE);  
+    Serial.println("#");  
+    }  
+    else if (pwmno == 2)  
+    {  
+    analogWrite(PWM2, pwm_pin);  
+    PWM2_STATE = state;  
+    Serial.print(PWM2_STATE);  
+    Serial.println("#");  
+    }   
+}  
+//END SET PWM POWER`  
+
+### PWM automation function 
+
+This function runs in a loop and sets the values of the PWM output based on a few factors. 
+'// RUN PWM AUTO   
+void RUN_AUTO_PWM() {  
+if (HUM_REL>50) DP_OFFSET = ((HUM_REL/10)-5);
+      `
+This section of the code will determine the agresivity of the dew heater automation, based on the relative humidity recorded by the DHT22 sensor. Basically, the higher the humidity, the higher the probability of your optics dewing up. The power is set so that the temperature recorded by the NTC probes is 2 to 5 degrees higher that the Dew point. Since we want to avoid our optics dewing up, we will artificially increase the dew point temperature, as the humidity increases, by a number between 0 and 5. To make an easy corelation between this offset and the humidity, we can divide the humidity by 10, to get a single digit number, then subtract 5 from it (since we want the offset to start at 50% humidity and only go up by 5 degrees at most).
+
+
+
+   `if(PWM_AUTO == 1) // Checks pwm auto flag. If set to 1, then the code will run.    
+   {   
+    if (timetotal_ntc > 1023)   // As changing the power to the dew heater does not render an immediate rise in temperature, we want to give it some time before checking again. A count to 1023 is an adequately long time for the temperature to increase.     
+     {   
+     if (NTC1_VALUE > -40) {    // If a probe is not connected, the value displayed will be -40. This will disable the automation for that PWM port.    
+     if (NTC1_VALUE - (DEWPOINT + DP_OFFSET) < 2 && PWM1_STATE < 100)   // Checks the difference between current dew heater temperature and current dew point + offset. If lower than 2 degrees, runs (only if PWM power is lower than 100%)
+     {    
+       PWM1_STATE = PWM1_STATE + 5;  // Adds 5 to PWM power (0-100)   
+       PWM1_STATE = CORRECT_PWM(PWM1_STATE);   // CORRECT_PWM(value) sets the value to 0 if value is negative, or to 100 if value somehow goes over 100.    
+        SET_PWM_VALUE(1,PWM1_STATE);   //Sets the new value to the PWM port
+      }
+     if (NTC1_VALUE - (DEWPOINT + DP_OFFSET) > 4 && PWM1_STATE > 0) // Checks the difference between current dew heater temperature and current dew point + offset. If higher than 5 degrees, runs (only if PWM power is higher than 0%)   
+      {   
+        PWM1_STATE = PWM1_STATE - 5;  // Removes 5 from PWM power (0-100)
+        PWM1_STATE = CORRECT_PWM(PWM1_STATE); // CORRECT_PWM(value) sets the value to 0 if value is negative, or to 100 if value somehow goes over 100.       
+        SET_PWM_VALUE(1,PWM1_STATE); //Sets the new value to the PWM port    
+      }   
+     ----CODE REPEATS FOR NTC2 / PWM 2-----
+            timetotal_ntc = 0;  // If the counter has reached 1024, it will reset it back to 0   
+     }
+      timetotal_ntc += 1; //Increments the counter by 1 for each function run   
+   }
+   else if (PWM_AUTO == 0) timetotal_ntc = 0;  //Resets the counter to 0 if the PWM automation is turned off   
+}    
+//END SET AUTO PWM POWER    `
+
 ## Prepare code
 
 After all the prerequisites are installed,either download the arduino file or create a new Arduino sketch and, copy the code from the [DashBoard_PowerBox_V2.ino](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/blob/master/DashBoard_PowerBox_V2_Arduino/DashBoard_PowerBox_V2/DashBoard_PowerBox_V2.ino) file and paste it in your sketch. 
