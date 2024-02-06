@@ -123,6 +123,9 @@ First, we measure and write down the resistors for R12 and R10, that make up the
 
 Then, measure the two resistors that make up the high part of the voltage dividers for the NTC probes and write them down. Make sure to note which is which, by marking the one going to A2 as ref_ohm1 and the one going to A3 as ref_ohm2. We will need these values later on when preparing the code for upload.
 
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/27e990a9-3937-403f-b7e6-de7ac5b1b818)
+
+
 # Enclosure 
 
 If you choose to 3D Print the enclosure, I have attached the 3D model I have used in the Documents folder. You might want to print this at 102 or 103% scale, to compensate for the plastic shrinking when cooling down. [Click to download model](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/blob/master/DashBoard_PowerBox_V2_Documents/CE3E3V2_DashBoard_PowerBox_V2%20v2.3mf_)
