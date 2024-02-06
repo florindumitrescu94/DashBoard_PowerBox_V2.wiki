@@ -9,41 +9,9 @@ After downloading and installing the IDE, you will need to install the DHTStable
 
 You might also need to install CH340 drivers. If you are running Windows 11, you might have trouble connecting an older version of the Nano board, so you can go [here](https://oemdrivers.com/usb-ch340) and look for the most recent drivers. 
 
-## Code explanation 
+## Code explanation
 
-### DC Jacks and PWM output switching
-
-The DC Jacks and PWM output switching is pretty straight forward: We have a function with one and two parameters, which we call when receiving the corresponding serial command. 
-
-`//SET DC JACK STATE  
-void SET_DC_JACK(int state){  
-     if (state==0) digitalWrite(DC_JACK, LOW);  
-     else if (state==1) digitalWrite(DC_JACK, HIGH);  
-     DC_JACK_STATE = state;  
-     Serial.print(DC_JACK_STATE);  
-     Serial.println("#");  
-}
-//END SET DC JACK STATE  
-
-//SET PWM POWER  
-void SET_PWM_POWER(int pwmno,int state) {  
-    int pwm_pin = (state*255)/100;  
-    if (pwmno == 1)  
-    {  
-    analogWrite(PWM1, pwm_pin);  
-    PWM1_STATE = state;  
-    Serial.print(PWM1_STATE);  
-    Serial.println("#");  
-    }  
-    else if (pwmno == 2)  
-    {  
-    analogWrite(PWM2, pwm_pin);  
-    PWM2_STATE = state;  
-    Serial.print(PWM2_STATE);  
-    Serial.println("#");  
-    }   
-}  
-//END SET PWM POWER
+There are some functions that I feel I need to explain the way they funciton. What has not been explained here is fairly straightforward and can be understood easily by checking the code. 
 
 ### PWM automation function 
 
@@ -82,6 +50,39 @@ This section of the code will determine the agresivity of the dew heater automat
    else if (PWM_AUTO == 0) timetotal_ntc = 0;  //Resets the counter to 0 if the PWM automation is turned off   
 }    
 //END SET AUTO PWM POWER    `
+
+### Measuring voltage, current, power and total power consumption
+
+Since we are dealing with mostly PWM controlled power, calculating the current usage without implying a means to average out the readings will yeld to very jumpy and innacurate results. Therefore, I have implemented an array that gets updated over time, then average the sum of all the values in the array to obtain the average current usage over 150 cycles. The GET_POWER() function runs in a loop everytime.
+
+To determine the total power consumption since device has been connected, we need to measure the total power consumption in W*h per each cycle, then add that up to a total. Since the Arduino Nano floating point only allows for 2 decimals of precision, we need to first calculate the power in milliseconds, then divide that power by 3600000 (number of milliseconds in an hour).
+
+//MEASURE AND CALCULATE POWER USAGE  
+  void GET_POWER() {  
+    time1=millis();  //records time when function starts    
+    if (AVERAGE_COUNT == 150) AVERAGE_COUNT = 0;  // Resets the average counter used as an array index to average current consumption over 150 cycles.       
+    PIN_VALUE_V = analogRead(VM);     
+    VOLT_TEMP = (PIN_VALUE_V * 5.0) / 1024.0;   
+    VOLT = VOLT_TEMP / (vdiv_10k/vdiv_100k);   // Raises the value by a factor of roughly 0.1, based on the voltage divider values.
+    if (VOLT < 0.1) VOLT=0.0;    
+    CURRENT_SAMPLE_SUM=0;    // Resets the sum of all the samples gathered in the next step
+    for (int i=0;i<150;i++)   
+    {  
+      PIN_VALUE_A= analogRead(AM);  
+      CURRENT_SAMPLE_SUM = CURRENT_SAMPLE_SUM + PIN_VALUE_A;  //Gathers 150 readings from the A1 pin   
+    }   
+    AMP_AVERAGE[AVERAGE_COUNT] = (ACS_Bias - ((CURRENT_SAMPLE_SUM/150)*(5.0/1024.0))) / ACS_resolution;  // Calculates the current for the current cycle, then sets the current array value.   
+    AVGAMP=0;  //Resets the variable, as it is later used to sum up all the values in the AMP_AVERAGE array.   
+    for (int c=0;c<150;c++) AVGAMP += AMP_AVERAGE[c];   
+    AMP = AVGAMP/150;     
+    if (AMP< 0.01) AMP=0.0;   
+    PWR = VOLT * AMP;    
+    AVERAGE_COUNT = AVERAGE_COUNT + 1;   
+    time2=millis();   //records time when function ends    
+    PWR_TOTAL_H = (PWR_TOTAL_H + (PWR*(time2-time1)))/3600000;   //Calculates the power used in this cycle in W*h
+    PWR_TOTAL = PWR_TOTAL + PWR_TOTAL_H;; // Add up power usage per each cyle since switch has been connected.    
+}
+
 
 ## Prepare code
 
