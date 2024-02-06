@@ -43,20 +43,21 @@ void SET_PWM_POWER(int pwmno,int state) {
     Serial.println("#");  
     }   
 }  
-//END SET PWM POWER`  
+//END SET PWM POWER
 
 ### PWM automation function 
 
-This function runs in a loop and sets the values of the PWM output based on a few factors. 
-'// RUN PWM AUTO   
-void RUN_AUTO_PWM() {  
-if (HUM_REL>50) DP_OFFSET = ((HUM_REL/10)-5);
-      `
+This function runs in a loop and sets the values of the PWM output based on a few factors.   
+// RUN PWM AUTO   
+void RUN_AUTO_PWM() {    
+if (HUM_REL>50) DP_OFFSET = ((HUM_REL/10)-5);   
+
+
 This section of the code will determine the agresivity of the dew heater automation, based on the relative humidity recorded by the DHT22 sensor. Basically, the higher the humidity, the higher the probability of your optics dewing up. The power is set so that the temperature recorded by the NTC probes is 2 to 5 degrees higher that the Dew point. Since we want to avoid our optics dewing up, we will artificially increase the dew point temperature, as the humidity increases, by a number between 0 and 5. To make an easy corelation between this offset and the humidity, we can divide the humidity by 10, to get a single digit number, then subtract 5 from it (since we want the offset to start at 50% humidity and only go up by 5 degrees at most).
 
 
 
-   `if(PWM_AUTO == 1) // Checks pwm auto flag. If set to 1, then the code will run.    
+   if(PWM_AUTO == 1) // Checks pwm auto flag. If set to 1, then the code will run.    
    {   
     if (timetotal_ntc > 1023)   // As changing the power to the dew heater does not render an immediate rise in temperature, we want to give it some time before checking again. A count to 1023 is an adequately long time for the temperature to increase.     
      {   
@@ -73,9 +74,9 @@ This section of the code will determine the agresivity of the dew heater automat
         PWM1_STATE = CORRECT_PWM(PWM1_STATE); // CORRECT_PWM(value) sets the value to 0 if value is negative, or to 100 if value somehow goes over 100.       
         SET_PWM_VALUE(1,PWM1_STATE); //Sets the new value to the PWM port    
       }   
-     ----CODE REPEATS FOR NTC2 / PWM 2-----
-            timetotal_ntc = 0;  // If the counter has reached 1024, it will reset it back to 0   
-     }
+     ----CODE REPEATS FOR NTC2 / PWM 2-----    
+            timetotal_ntc = 0;  // If the counter has reached 1024, it will reset it back to 0    
+     }   
       timetotal_ntc += 1; //Increments the counter by 1 for each function run   
    }
    else if (PWM_AUTO == 0) timetotal_ntc = 0;  //Resets the counter to 0 if the PWM automation is turned off   
