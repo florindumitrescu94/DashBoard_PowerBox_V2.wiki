@@ -61,9 +61,15 @@ To determine the total power consumption since device has been connected, we nee
   void GET_POWER() {  
     time1=millis();  //records time when function starts    
     if (AVERAGE_COUNT == 150) AVERAGE_COUNT = 0;  // Resets the average counter used as an array index to average current consumption over 150 cycles.       
-    PIN_VALUE_V = analogRead(VM);     
-    VOLT_TEMP = (PIN_VALUE_V * 5.0) / 1024.0;   
-    VOLT = VOLT_TEMP / (vdiv_10k/vdiv_100k);   // Raises the value by a factor of roughly 0.1, based on the voltage divider values.
+    float VOLTAGE_SAMPLE_SUM=0;
+    for (int v=0;v<150;v++) 
+    {
+      PIN_VALUE_V =  analogRead(VM);
+      VOLTAGE_SAMPLE_SUM +=PIN_VALUE_V;     
+    }
+    VOLTAGE_SAMPLE_SUM /=150;
+    VOLT_TEMP = (VOLTAGE_SAMPLE_SUM * 5.0) / 1024.0;   
+    VOLT = VOLT_TEMP / 0.0982;   // Tune this last number (VDIV ratio) until it will show the correct voltage (compare by reading the voltage with a voltmeter)    
     if (VOLT < 0.1) VOLT=0.0;    
     CURRENT_SAMPLE_SUM=0;    // Resets the sum of all the samples gathered in the next step
     for (int i=0;i<150;i++)   
