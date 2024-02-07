@@ -79,8 +79,8 @@ To determine the total power consumption since device has been connected, we nee
     PWR = VOLT * AMP;    
     AVERAGE_COUNT = AVERAGE_COUNT + 1;   
     time2=millis();   //records time when function ends    
-    PWR_TOTAL_H = (PWR_TOTAL_H + (PWR*(time2-time1)))/3600000;   //Calculates the power used in this cycle in W*h
-    PWR_TOTAL = PWR_TOTAL + PWR_TOTAL_H;; // Add up power usage per each cyle since switch has been connected.    
+    PWR_TOTAL_S = PWR_TOTAL_S + ((PWR*(time2-time1))/1000); // total power in W*s    
+    PWR_TOTAL = PWR_TOTAL_S/3600;  // Total power used in W*h    
 }
 
 
