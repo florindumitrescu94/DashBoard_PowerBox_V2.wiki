@@ -33,6 +33,7 @@ The weather and power information updates once every 1 or 2 seconds.
 ## PWM automation
 
 When you set up the PWM automation, it will automatically change the value for each PWM output based on the ambiental temperature and the dew heater temperature (if a probe is connected).
+
 ![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/5d7a374e-d5c8-4f92-9b2d-17899f361fb5)
 
 After some time passes, you will see that this value will be changed, as the power is adjusted automatically so that the temperature of the dew heater is kept adequate to the current conditions. 
