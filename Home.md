@@ -25,3 +25,8 @@ Dew heater automation based on Dew point, humidity and dew heater temperature (w
 
 
 ![dashboard_finished_top](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/9560859e-e261-4d86-a384-30c03b7aff03)
+
+![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/55695d3c-aa0a-4200-8a24-7b54b9d1ea48)
+
+
+
