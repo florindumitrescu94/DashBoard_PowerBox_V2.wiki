@@ -96,8 +96,10 @@ After all the prerequisites are installed,either download the arduino file or cr
 
 Now it's time to make some changes in the code to fit your components.   
 
+Since the Arduino nano's floating and double types can only hold 2 decimals and our formulas need 3 or more decimals, we will need to change some numbers directly in the code (we can't use constants and then divisions, since we will only get two decimals and the readings will be off).
+
  
-First,we need to set the vdiv_100kand vdiv_10k constants with the values we have previously measured: 
+First,we need to set the voltage divider ratio by taking the values we have previously measured for vdiv_10k and vdiv_100k and dividing vdiv_10k by vdiv_100k. We should get a number of around 0.1, but if the number is lower or higher, use 4 decimals from the number you got .(example: 0.0982). We might not obtain the right voltage right away, so we can tune this value until we obtain the correct voltage reading as measured by a voltmeter.
 
 
 Then, we need to set the beta value and the nominal resistance of our NTC probes in the ntc_beta and ntc_ohm constants. Mine have a beta value of 3380 and 10k at 25C. If yours are different (usually, the place you buy the probes will mention the beta value and nominal resistance), you need to change these values with the correct ones for the probes you bought.    
@@ -109,18 +111,15 @@ Lastly, we need to set the correct variant of the ACS Sensor and tune the readin
 ### Tuning ACS reading. 
 
 Since all components have a margin of error, the ACS sensor will have one, too. The line in the code that calculates the current is this:    
-`AMP_AVERAGE[AVERAGE_COUNT] = (ACS_Bias - ((CURRENT_SAMPLE_SUM/150)*(5.0/1024.0))) / ACS_resolution;`   
+`AMP_AVERAGE[AVERAGE_COUNT] = (2.494 - ((CURRENT_SAMPLE_SUM/150)*(5.0/1024.0))) / ACS_resolution;`   
 
 
-Notice the first variable in this formula: ACS_Bias.    
+Notice the first number in this formula.    
 
 Since the ACS712 sensor can read both positive and negative currents, the bias voltage (the voltage that comes out of pin 3 of the chip) is roughtly 2.5V.  As we have mounted the chip so that the current flows from pins 3 and 4 to pins 1 and 2, the voltage output on pin A1 will decrease as the current increases. Therefore, we need to subtract this value from the bias voltage to get the correct current value. However, due to manufacturing errors and component tolerances, this bias voltage will not always be exactly 2.5V.    
 As this can offset the current reading, we need to measure and tune this value so that the current reading 0 when no current flows through the sensor.     
-To do this, we can measure the voltage coming out of pin 3 with a precise voltmeter and replace this value in our constants 
+To do this, we can measure the voltage coming out of pin 3 with a precise voltmeter and replace this value with the measured one.
 
-Once all the values have been set, the //CONSTANTS portion of your code should look like this: 
-
-![image](https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/assets/16653100/80f1ddb8-41f1-4736-9f0d-c3cf623d7f82)
 
 
 # Uploading the code
