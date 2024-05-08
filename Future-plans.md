@@ -4,7 +4,8 @@ I will be working on this functionality in the future, as I could not think of a
 
 # Dew heater probes temperature display 
 
-This is one more thing I need to work on since when I added the temperature readings for the dew heater probes, the driver would be very unstable (time out when setting switches, data would land on incorrect switches, etc.). This is most probably due to some stuck registries on the computer I am developing the driver on, so I will need to fix that before getting the temperatures displayed properly. 
+**Feature implemented**
+_This is one more thing I need to work on since when I added the temperature readings for the dew heater probes, the driver would be very unstable (time out when setting switches, data would land on incorrect switches, etc.). This is most probably due to some stuck registries on the computer I am developing the driver on, so I will need to fix that before getting the temperatures displayed properly. _ 
 
 # Separate Switch and ObservingConditions driver 
 
