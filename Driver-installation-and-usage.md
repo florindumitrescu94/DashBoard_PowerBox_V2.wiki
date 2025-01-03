@@ -5,7 +5,7 @@ Once we have uploaded the code to the Arduino, we can install the ASCOM Driver s
 ## Install ready-built driver
 
 You can choose to install the already-built driver from the Releases page:  
-First, download it [here] (https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/releases/tag/v2.0.3) 
+First, download it [here] (https://github.com/florindumitrescu94/DashBoard_PowerBox_V2/releases/tag/v2.0.5) 
 Download the installer file (.exe) and run it. Afterwards, the driver will be ready to use. 
 
 ## Build installer in Visual Studio
